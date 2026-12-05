@@ -83,11 +83,20 @@ def normalize(dizi):
     if olcek < 1e-6:
         return cikti, False
 
+    # z'nin sifir noktasi poz modelinde kalcalarin ortasidir; ust govdedeki
+    # her sey kameraya daha yakin oldugu icin z sistematik olarak negatiftir.
+    # Omuz hizasini sifir kabul edip z'yi de merkezliyoruz (x ve y gibi).
+    # El modelinin z'si zaten kendi bilegine gore uretildigi icin ona dokunulmaz.
+    merkez_z = (dizi[:, SOL_OMUZ*3 + 2] + dizi[:, SAG_OMUZ*3 + 2]) / 2.0
+
     for i in range(0, BOYUT, 3):
         nokta_var = ~np.all(dizi[:, i:i+3] == 0, axis=1)   # bu nokta hangi karelerde var
         cikti[nokta_var, i]   = (dizi[nokta_var, i]   - merkez[nokta_var, 0]) / olcek
         cikti[nokta_var, i+1] = (dizi[nokta_var, i+1] - merkez[nokta_var, 1]) / olcek
-        cikti[nokta_var, i+2] =  dizi[nokta_var, i+2] / olcek
+        if i < POZ_SON:
+            cikti[nokta_var, i+2] = (dizi[nokta_var, i+2] - merkez_z[nokta_var]) / olcek
+        else:
+            cikti[nokta_var, i+2] =  dizi[nokta_var, i+2] / olcek
     return cikti, True
 
 
