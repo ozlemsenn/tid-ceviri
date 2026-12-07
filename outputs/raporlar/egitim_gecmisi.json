@@ -1,0 +1,254 @@
+[
+  {
+    "donem": 1,
+    "egitim_kayip": 1.9474779891967773,
+    "egitim_dog": 0.29306122448979594,
+    "dogrulama_kayip": 1.5267621612301763,
+    "dogrulama_dog": 0.45595854922279794
+  },
+  {
+    "donem": 2,
+    "egitim_kayip": 1.4232831131682104,
+    "egitim_dog": 0.5510204081632653,
+    "dogrulama_kayip": 1.1946048884811797,
+    "dogrulama_dog": 0.6269430051813472
+  },
+  {
+    "donem": 3,
+    "egitim_kayip": 1.1760243583212093,
+    "egitim_dog": 0.6751020408163265,
+    "dogrulama_kayip": 1.0404186171571208,
+    "dogrulama_dog": 0.7253886010362695
+  },
+  {
+    "donem": 4,
+    "egitim_kayip": 1.017321498539983,
+    "egitim_dog": 0.7477551020408163,
+    "dogrulama_kayip": 0.9234586138799401,
+    "dogrulama_dog": 0.7875647668393783
+  },
+  {
+    "donem": 5,
+    "egitim_kayip": 0.9251269869901696,
+    "egitim_dog": 0.8106122448979591,
+    "dogrulama_kayip": 0.8590646330556722,
+    "dogrulama_dog": 0.8238341968911918
+  },
+  {
+    "donem": 6,
+    "egitim_kayip": 0.8759627743156588,
+    "egitim_dog": 0.8448979591836735,
+    "dogrulama_kayip": 0.797487005050936,
+    "dogrulama_dog": 0.8652849740932642
+  },
+  {
+    "donem": 7,
+    "egitim_kayip": 0.7896326233416188,
+    "egitim_dog": 0.8889795918367347,
+    "dogrulama_kayip": 0.8047391099015666,
+    "dogrulama_dog": 0.8549222797927462
+  },
+  {
+    "donem": 8,
+    "egitim_kayip": 0.7326042503240157,
+    "egitim_dog": 0.9183673469387755,
+    "dogrulama_kayip": 0.7595414655196234,
+    "dogrulama_dog": 0.8756476683937824
+  },
+  {
+    "donem": 9,
+    "egitim_kayip": 0.6841969669595057,
+    "egitim_dog": 0.929795918367347,
+    "dogrulama_kayip": 0.7908056359834622,
+    "dogrulama_dog": 0.8911917098445595
+  },
+  {
+    "donem": 10,
+    "egitim_kayip": 0.6417719469265062,
+    "egitim_dog": 0.9542857142857143,
+    "dogrulama_kayip": 0.6438043395472314,
+    "dogrulama_dog": 0.9533678756476683
+  },
+  {
+    "donem": 11,
+    "egitim_kayip": 0.6338253446501129,
+    "egitim_dog": 0.9542857142857143,
+    "dogrulama_kayip": 0.5860847679444545,
+    "dogrulama_dog": 0.9637305699481865
+  },
+  {
+    "donem": 12,
+    "egitim_kayip": 0.5995501341138567,
+    "egitim_dog": 0.9657142857142857,
+    "dogrulama_kayip": 0.6719545033311597,
+    "dogrulama_dog": 0.9378238341968912
+  },
+  {
+    "donem": 13,
+    "egitim_kayip": 0.6272758277095094,
+    "egitim_dog": 0.9591836734693877,
+    "dogrulama_kayip": 0.5950005338599644,
+    "dogrulama_dog": 0.9740932642487047
+  },
+  {
+    "donem": 14,
+    "egitim_kayip": 0.6188123898603478,
+    "egitim_dog": 0.9559183673469388,
+    "dogrulama_kayip": 0.7070892867029022,
+    "dogrulama_dog": 0.9326424870466321
+  },
+  {
+    "donem": 15,
+    "egitim_kayip": 0.6149513247548317,
+    "egitim_dog": 0.96,
+    "dogrulama_kayip": 0.6244558840217985,
+    "dogrulama_dog": 0.9533678756476683
+  },
+  {
+    "donem": 16,
+    "egitim_kayip": 0.5854048348446281,
+    "egitim_dog": 0.9738775510204082,
+    "dogrulama_kayip": 0.6816960140831112,
+    "dogrulama_dog": 0.9326424870466321
+  },
+  {
+    "donem": 17,
+    "egitim_kayip": 0.5846519242014204,
+    "egitim_dog": 0.9706122448979592,
+    "dogrulama_kayip": 0.6278525495158576,
+    "dogrulama_dog": 0.9378238341968912
+  },
+  {
+    "donem": 18,
+    "egitim_kayip": 0.5796803555683214,
+    "egitim_dog": 0.9746938775510204,
+    "dogrulama_kayip": 0.5455583343234087,
+    "dogrulama_dog": 0.9844559585492227
+  },
+  {
+    "donem": 19,
+    "egitim_kayip": 0.5775040496612082,
+    "egitim_dog": 0.9755102040816327,
+    "dogrulama_kayip": 0.574997568377559,
+    "dogrulama_dog": 0.9637305699481865
+  },
+  {
+    "donem": 20,
+    "egitim_kayip": 0.543876627707968,
+    "egitim_dog": 0.986938775510204,
+    "dogrulama_kayip": 0.5821130461025732,
+    "dogrulama_dog": 0.9585492227979274
+  },
+  {
+    "donem": 21,
+    "egitim_kayip": 0.5465358209123417,
+    "egitim_dog": 0.9836734693877551,
+    "dogrulama_kayip": 0.6345252005547439,
+    "dogrulama_dog": 0.9481865284974094
+  },
+  {
+    "donem": 22,
+    "egitim_kayip": 0.5550066747470778,
+    "egitim_dog": 0.9836734693877551,
+    "dogrulama_kayip": 0.5792648085040749,
+    "dogrulama_dog": 0.9792746113989638
+  },
+  {
+    "donem": 23,
+    "egitim_kayip": 0.5409038917872371,
+    "egitim_dog": 0.9893877551020408,
+    "dogrulama_kayip": 0.6798124239234726,
+    "dogrulama_dog": 0.9326424870466321
+  },
+  {
+    "donem": 24,
+    "egitim_kayip": 0.5634821220320099,
+    "egitim_dog": 0.9755102040816327,
+    "dogrulama_kayip": 0.7016546707696866,
+    "dogrulama_dog": 0.9326424870466321
+  },
+  {
+    "donem": 25,
+    "egitim_kayip": 0.5783097992137987,
+    "egitim_dog": 0.9722448979591837,
+    "dogrulama_kayip": 0.5871491348805206,
+    "dogrulama_dog": 0.9637305699481865
+  },
+  {
+    "donem": 26,
+    "egitim_kayip": 0.5488587118168267,
+    "egitim_dog": 0.9877551020408163,
+    "dogrulama_kayip": 0.5274201992879878,
+    "dogrulama_dog": 0.9948186528497409
+  },
+  {
+    "donem": 27,
+    "egitim_kayip": 0.5337248099580103,
+    "egitim_dog": 0.9934693877551021,
+    "dogrulama_kayip": 0.6632007758852114,
+    "dogrulama_dog": 0.9326424870466321
+  },
+  {
+    "donem": 28,
+    "egitim_kayip": 0.5443431653781813,
+    "egitim_dog": 0.9853061224489796,
+    "dogrulama_kayip": 0.5569777253995906,
+    "dogrulama_dog": 0.9689119170984456
+  },
+  {
+    "donem": 29,
+    "egitim_kayip": 0.5331283037029967,
+    "egitim_dog": 0.9893877551020408,
+    "dogrulama_kayip": 0.5874088267588244,
+    "dogrulama_dog": 0.9637305699481865
+  },
+  {
+    "donem": 30,
+    "egitim_kayip": 0.5423032420995284,
+    "egitim_dog": 0.986938775510204,
+    "dogrulama_kayip": 0.6916597831434537,
+    "dogrulama_dog": 0.9326424870466321
+  },
+  {
+    "donem": 31,
+    "egitim_kayip": 0.5639133320535932,
+    "egitim_dog": 0.9779591836734693,
+    "dogrulama_kayip": 0.6409613968794827,
+    "dogrulama_dog": 0.9585492227979274
+  },
+  {
+    "donem": 32,
+    "egitim_kayip": 0.5310413005400677,
+    "egitim_dog": 0.9926530612244898,
+    "dogrulama_kayip": 0.6058937530443458,
+    "dogrulama_dog": 0.9533678756476683
+  },
+  {
+    "donem": 33,
+    "egitim_kayip": 0.5247587994653351,
+    "egitim_dog": 0.9959183673469387,
+    "dogrulama_kayip": 0.5649204949023192,
+    "dogrulama_dog": 0.9844559585492227
+  },
+  {
+    "donem": 34,
+    "egitim_kayip": 0.5228744965183492,
+    "egitim_dog": 0.996734693877551,
+    "dogrulama_kayip": 0.5632911722894778,
+    "dogrulama_dog": 0.9740932642487047
+  },
+  {
+    "donem": 35,
+    "egitim_kayip": 0.5162590167473774,
+    "egitim_dog": 0.9975510204081632,
+    "dogrulama_kayip": 0.5957366178690461,
+    "dogrulama_dog": 0.9637305699481865
+  },
+  {
+    "donem": 36,
+    "egitim_kayip": 0.5271086172181733,
+    "egitim_dog": 0.9942857142857143,
+    "dogrulama_kayip": 0.5554995783870085,
+    "dogrulama_dog": 0.9689119170984456
+  }
+]
