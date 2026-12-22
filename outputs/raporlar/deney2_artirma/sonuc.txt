@@ -1,0 +1,88 @@
+﻿DENEY: deney2_artirma   (dogrulama kumesi, test DEGIL)
+========================================================
+En iyi donem            : 39
+Dogruluk                : %88.2  (1040/1179)
+Dogru cevap ilk 3'te    : %95.8
+Aynalanmis videolarda   : %85.8
+
+KISI BAZINDA
+  isaretci 1   %89.7  (323/360)
+  isaretci 11  %88.9  (160/180)
+  isaretci 16  %66.4  (77/116)
+  isaretci 18  %93.1  (163/175)
+  isaretci 25  %86.3  (151/175)
+  isaretci 35  %96.0  (166/173)
+
+EN COK KARISANLAR (gercek -> modelin dedigi)
+  kotu -> para  (8 kez)
+  saat -> doktor  (8 kez)
+  soylemek -> bakmak  (5 kez)
+  kim -> yok  (4 kez)
+  yok -> uzgun  (4 kez)
+  anne -> acikmak  (3 kez)
+  gulmek -> var  (3 kez)
+  hayir -> getirmek  (3 kez)
+  hayir -> siz  (3 kez)
+  ilac -> corba  (3 kez)
+
+KELIMELER (en zordan en kolaya)
+  kotu              6/20  %30
+  ilac              6/17  %35
+  para             11/20  %55
+  kim              12/20  %60
+  saat             12/20  %60
+  gulmek           13/20  %65
+  hayir            13/20  %65
+  siz              14/20  %70
+  soylemek         14/20  %70
+  kalem            15/20  %75
+  yok              15/20  %75
+  yarin            13/17  %76
+  evet             16/20  %80
+  nasil            16/20  %80
+  anne             17/20  %85
+  biz              17/20  %85
+  onlar            17/20  %85
+  uzgun            17/20  %85
+  doktor           16/18  %89
+  aglamak          18/20  %90
+  calismak         18/20  %90
+  cocuk            18/20  %90
+  nerede           18/20  %90
+  okul             18/20  %90
+  yapmak           18/20  %90
+  sen              17/18  %94
+  baba             18/19  %95
+  bahce            18/19  %95
+  dun              18/19  %95
+  getirmek         18/19  %95
+  icmek            18/19  %95
+  acikmak          19/20  %95
+  anahtar          19/20  %95
+  beklemek         19/20  %95
+  corba            19/20  %95
+  neden            19/20  %95
+  ogretmen         19/20  %95
+  sut              19/20  %95
+  telefon          19/20  %95
+  yemek_pisirmek   19/20  %95
+  arkadas          20/20  %100
+  bakmak           20/20  %100
+  bebek            20/20  %100
+  ben              20/20  %100
+  cay              20/20  %100
+  eczane           16/16  %100
+  ev               20/20  %100
+  gormek           19/19  %100
+  gostermek        20/20  %100
+  hasta            20/20  %100
+  hastane          20/20  %100
+  iyi              20/20  %100
+  kitap            20/20  %100
+  oda              20/20  %100
+  pazar            20/20  %100
+  sevmek           20/20  %100
+  tatil            20/20  %100
+  var              20/20  %100
+  yorgun           19/19  %100
+  yumurta          20/20  %100

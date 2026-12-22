@@ -1,0 +1,88 @@
+﻿DENEY: deney1_temel   (dogrulama kumesi, test DEGIL)
+========================================================
+En iyi donem            : 34
+Dogruluk                : %85.2  (1004/1179)
+Dogru cevap ilk 3'te    : %94.8
+Aynalanmis videolarda   : %83.9
+
+KISI BAZINDA
+  isaretci 1   %89.7  (323/360)
+  isaretci 11  %83.3  (150/180)
+  isaretci 16  %62.1  (72/116)
+  isaretci 18  %87.4  (153/175)
+  isaretci 25  %83.4  (146/175)
+  isaretci 35  %92.5  (160/173)
+
+EN COK KARISANLAR (gercek -> modelin dedigi)
+  doktor -> saat  (9 kez)
+  hasta -> icmek  (8 kez)
+  ben -> var  (5 kez)
+  kalem -> ogretmen  (5 kez)
+  para -> sen  (5 kez)
+  hayir -> siz  (4 kez)
+  saat -> doktor  (4 kez)
+  uzgun -> gulmek  (4 kez)
+  yok -> uzgun  (4 kez)
+  anne -> acikmak  (3 kez)
+
+KELIMELER (en zordan en kolaya)
+  ilac              7/17  %41
+  para              9/20  %45
+  doktor            9/18  %50
+  hasta            11/20  %55
+  kotu             12/20  %60
+  biz              13/20  %65
+  evet             13/20  %65
+  kalem            13/20  %65
+  uzgun            13/20  %65
+  bakmak           14/20  %70
+  corba            14/20  %70
+  hayir            14/20  %70
+  soylemek         14/20  %70
+  ben              15/20  %75
+  gulmek           15/20  %75
+  kim              15/20  %75
+  saat             15/20  %75
+  yok              15/20  %75
+  nasil            16/20  %80
+  siz              16/20  %80
+  yapmak           16/20  %80
+  yarin            14/17  %82
+  gormek           16/19  %84
+  anne             17/20  %85
+  iyi              17/20  %85
+  onlar            17/20  %85
+  bahce            17/19  %89
+  getirmek         17/19  %89
+  acikmak          18/20  %90
+  aglamak          18/20  %90
+  nerede           18/20  %90
+  okul             18/20  %90
+  var              18/20  %90
+  eczane           15/16  %94
+  dun              18/19  %95
+  anahtar          19/20  %95
+  beklemek         19/20  %95
+  cocuk            19/20  %95
+  neden            19/20  %95
+  ogretmen         19/20  %95
+  sut              19/20  %95
+  tatil            19/20  %95
+  telefon          19/20  %95
+  arkadas          20/20  %100
+  baba             19/19  %100
+  bebek            20/20  %100
+  calismak         20/20  %100
+  cay              20/20  %100
+  ev               20/20  %100
+  gostermek        20/20  %100
+  hastane          20/20  %100
+  icmek            19/19  %100
+  kitap            20/20  %100
+  oda              20/20  %100
+  pazar            20/20  %100
+  sen              18/18  %100
+  sevmek           20/20  %100
+  yemek_pisirmek   20/20  %100
+  yorgun           19/19  %100
+  yumurta          20/20  %100

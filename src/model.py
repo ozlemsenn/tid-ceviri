@@ -20,6 +20,7 @@ KOK = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK))
 from src.config import AYAR                              # noqa: E402
 from src.aynalama import aynala, aynalanabilir_siniflar  # noqa: E402
+from src.artirma import artir                            # noqa: E402
 
 BOYUT = AYAR["oznitelik"]["boyut"]            # 201
 T     = AYAR["on_isleme"]["kare_sayisi"]      # 48
@@ -49,7 +50,7 @@ class TidVeriKumesi(Dataset):
     """
 
     def __init__(self, bolme, harita, aynalama_orani=0.0,
-                 aynalanabilir=None, tohum=None):
+                 aynalanabilir=None, tohum=None, artirma=False):
         d = np.load(KOK / "data" / "processed" / f"veri_{bolme}.npz",
                     allow_pickle=True)
         self.X = d["X"].astype(np.float32)
@@ -63,6 +64,7 @@ class TidVeriKumesi(Dataset):
 
         self.aynalama_orani = aynalama_orani
         self.aynalanabilir = aynalanabilir      # None = hepsi serbest
+        self.artirma = artirma                  # dondurme, olcekleme, ...
         self.rng = np.random.default_rng(tohum)
 
     def __len__(self):
@@ -75,6 +77,8 @@ class TidVeriKumesi(Dataset):
                        or int(self.ham_y[i]) in self.aynalanabilir)
             if serbest and self.rng.random() < self.aynalama_orani:
                 x = aynala(x)
+        if self.artirma:
+            x = artir(x, self.rng)
         return torch.from_numpy(np.ascontiguousarray(x)), int(self.y[i])
 
 

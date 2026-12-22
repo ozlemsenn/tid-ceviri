@@ -27,9 +27,12 @@ on_isleme:
 
 artirma:
   aynalama_orani: 0.5          # eğitim örneklerinin %50'si aynalanır (H3)
-  # Öneride planlanan, HENÜZ KODLANMAYAN yöntemler:
-  #   döndürme (±10°), ölçekleme (0.9-1.1), öteleme, Gauss gürültüsü,
-  #   zamanda rastgele kırpma
+  # Aşağıdakiler yalnızca "python src\egitim.py <deney> --artirma" ile açılır:
+  dondurme_derece: 10          # ±10°
+  olcekleme: [0.9, 1.1]
+  oteleme: 0.1                 # omuz genişliğinin en fazla %10'u
+  gurultu: 0.01                # Gauss gürültüsü (omuz genişliği = 1)
+  zaman_en_az: 0.8             # hareketin en az %80'i kalır
 
 bolme:
   yontem: "AUTSL resmi bolmesi"  # 31 / 6 / 6 işaretçi, ortak işaretçi yok
