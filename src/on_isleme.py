@@ -2,7 +2,7 @@
 IP1 - Adim 3/4/5: On isleme, bolme dogrulamasi ve kalite ozeti.
 
 Ne yapar:
-  1. data/interim/ icindeki ham oznitelikleri okur
+  1. data/interim/ icindeki ham oznitelikleri okur (uc parcayi kendisi birlestirir)
   2. Bas ve sondaki bos kareleri kirpar
   3. Her diziyi 48 kareye sabitler
   4. Omuz orta noktasi = orijin, omuz genisligi = 1 birim olacak sekilde normalize eder
@@ -12,9 +12,11 @@ Ne yapar:
 Calistirma (proje kokunden, .venv aktifken):
     python src\\on_isleme.py
 """
-import re
-import sys
+import csv
 import pathlib
+import re
+import shutil
+import sys
 
 import numpy as np
 
@@ -107,31 +109,119 @@ def isaretci_no(ad):
     return int(e.group(1))
 
 
-def bolme_isle(bolme, etiketler):
-    kaynak = KOK / "data" / "interim" / f"ozellik_{bolme}.npz"
-    if not kaynak.exists():
-        print(f"[HATA] bulunamadi: {kaynak}")
+def kaynaklari_bul(bolme):
+    """Bir bolmenin ham dosyalarini bulur.
+
+    Parca dosyalari (ozellik_parca1_train.npz ...) varsa hepsini,
+    yoksa 10 kelimelik pilot dosyasini (ozellik_train.npz) dondurur.
+    """
+    klasor = KOK / "data" / "interim"
+    parcalar = sorted(klasor.glob(f"ozellik_parca*_{bolme}.npz"))
+    if parcalar:
+        return parcalar
+    tek = klasor / f"ozellik_{bolme}.npz"
+    return [tek] if tek.exists() else []
+
+
+def etiket_tablosu():
+    """Kalite raporlarindan  {bolme: {video adi: sinif no}}  tablosu kurar."""
+    klasor = KOK / "outputs" / "raporlar"
+    raporlar = (sorted(klasor.glob("kalite_parca*.csv"))
+                if list((KOK / "data" / "interim").glob("ozellik_parca*.npz"))
+                else [klasor / "kalite_raporu.csv"])
+    tablo = {"train": {}, "val": {}, "test": {}}
+    for yol in raporlar:
+        if not yol.exists():
+            print(f"[HATA] kalite raporu yok: {yol}")
+            sys.exit(1)
+        with open(yol, encoding="utf-8-sig", newline="") as f:
+            for s in csv.DictReader(f):
+                tablo[s["bolme"]][s["video"]] = int(s["sinif"])
+    return tablo
+
+
+def eksik_kontrolu(etiketler):
+    """Islemeye baslamadan once: her sey yerinde mi?"""
+    sorun = []
+    parcali = bool(list((KOK / "data" / "interim").glob("ozellik_parca*.npz")))
+    for bolme in ("train", "val", "test"):
+        yollar = kaynaklari_bul(bolme)
+        if not yollar:
+            sorun.append(f"data/interim icinde {bolme} dosyasi yok")
+            continue
+        videolar = []
+        for y in yollar:
+            with np.load(y) as d:
+                videolar += d.files
+        if len(videolar) != len(set(videolar)):
+            sorun.append(f"{bolme}: ayni video birden fazla dosyada var")
+        fazla = set(videolar) - set(etiketler[bolme])
+        eksik = set(etiketler[bolme]) - set(videolar)
+        if fazla:
+            sorun.append(f"{bolme}: {len(fazla)} videonun etiketi yok "
+                         f"(kalite_parcaN.csv eksik olabilir)")
+        if eksik:
+            sorun.append(f"{bolme}: etiketi olan {len(eksik)} videonun verisi yok "
+                         f"(ozellik_parcaN_{bolme}.npz eksik olabilir)")
+    if parcali:
+        beklenen = AYAR["veri"]["secilen_sinif_sayisi"]
+        bulunan = len(set(etiketler["train"].values()))
+        if bulunan != beklenen:
+            sorun.append(f"{beklenen} kelime bekleniyor, {bulunan} bulundu "
+                         f"(bir parca eksik)")
+    if sorun:
+        print("[HATA] Eksik var, hicbir dosya degistirilmedi:")
+        for s in sorun:
+            print("   -", s)
         sys.exit(1)
 
-    ham = np.load(kaynak)
+
+def eskiyi_yedekle(yeni_sinif):
+    """Onceki (or. 10 kelimelik) sonuclari, ustune yazilmadan once kopyalar."""
+    eski = KOK / "data" / "processed" / "veri_test.npz"
+    if not eski.exists():
+        return
+    with np.load(eski) as d:
+        n = len(set(d["y"].tolist()))
+    if n == yeni_sinif:
+        return
+    hedef = KOK / "outputs" / "models" / f"yedek_{n}kelime"
+    hedef.mkdir(parents=True, exist_ok=True)
+    dosyalar = [KOK / "data" / "processed" / f"veri_{b}.npz" for b in ("train", "val", "test")]
+    dosyalar += [KOK / "outputs" / "models" / "bigru_en_iyi.pt",
+                 KOK / "outputs" / "raporlar" / "egitim_gecmisi.json",
+                 KOK / "outputs" / "raporlar" / "karisiklik_matrisi.csv"]
+    for d in dosyalar:
+        if d.exists() and not (hedef / d.name).exists():
+            shutil.copy2(d, hedef / d.name)
+    print(f"{n} kelimelik eski sonuclar yedeklendi -> outputs/models/{hedef.name}/\n")
+
+
+def bolme_isle(bolme, etiketler, el_kaydi):
     X, y, isaretciler, adlar = [], [], [], []
     kirpilan, normalsiz = [], 0
 
-    for ad in ham.files:
-        dizi = ham[ad].astype(np.float32)
-        if KIRP:
-            dizi, atilan = kirp(dizi)
-            kirpilan.append(atilan)
-        if len(dizi) == 0:
-            continue
-        dizi = sabitle(dizi)
-        dizi, ok = normalize(dizi)
-        if not ok:
-            normalsiz += 1
-        X.append(dizi)
-        y.append(etiketler[ad])
-        isaretciler.append(isaretci_no(ad))
-        adlar.append(ad)
+    for kaynak in kaynaklari_bul(bolme):
+        with np.load(kaynak) as ham:
+            for ad in ham.files:
+                dizi = ham[ad].astype(np.float32)
+
+                # Karede sol VEYA sag el var mi? (kirpmadan once, ham dizide)
+                el_var = ((dizi[:, POZ_SON:SOL_SON] != 0).any(axis=1)
+                          | (dizi[:, SOL_SON:BOYUT] != 0).any(axis=1))
+                el_kaydi.append((ad, etiketler[ad], bolme, float(el_var.mean())))
+
+                if KIRP:
+                    dizi, atilan = kirp(dizi)
+                    kirpilan.append(atilan)
+                dizi = sabitle(dizi)
+                dizi, ok = normalize(dizi)
+                if not ok:
+                    normalsiz += 1
+                X.append(dizi)
+                y.append(etiketler[ad])
+                isaretciler.append(isaretci_no(ad))
+                adlar.append(ad)
 
     X = np.stack(X).astype(np.float32)
     y = np.array(y, dtype=np.int64)
@@ -140,7 +230,8 @@ def bolme_isle(bolme, etiketler):
     assert X.shape[1:] == (T, BOYUT), f"beklenmeyen sekil: {X.shape}"
     print(f"{bolme:6s}  {X.shape}  sinif:{len(set(y.tolist())):2d}  "
           f"isaretci:{len(set(isaretciler.tolist())):2d}  "
-          f"ort. kirpilan kare:{np.mean(kirpilan):.1f}  normalize edilemeyen:{normalsiz}")
+          f"ort. kirpilan kare:{np.mean(kirpilan) if kirpilan else 0:.1f}  "
+          f"normalize edilemeyen:{normalsiz}")
 
     hedef = KOK / "data" / "processed" / f"veri_{bolme}.npz"
     hedef.parent.mkdir(parents=True, exist_ok=True)
@@ -148,34 +239,31 @@ def bolme_isle(bolme, etiketler):
     return set(isaretciler.tolist())
 
 
-def etiket_tablosu():
-    """train.csv/val.csv/test.csv yerine kalite raporundan etiketleri okuruz."""
-    import csv
-    yol = KOK / "outputs" / "raporlar" / "kalite_raporu.csv"
-    if not yol.exists():
-        print(f"[HATA] kalite raporu yok: {yol}")
-        sys.exit(1)
-    tablo = {}
-    with open(yol, encoding="utf-8-sig", newline="") as f:
-        for s in csv.DictReader(f):
-            tablo[s["video"]] = int(s["sinif"])
-    return tablo
-
-
 def main():
     print(f"T={T}  boyut={BOYUT}  kirpma={KIRP}\n")
     etiketler = etiket_tablosu()
+    eksik_kontrolu(etiketler)
+    eskiyi_yedekle(len(set(etiketler["test"].values())))
 
-    gruplar = {}
+    gruplar, el_kaydi = {}, []
     for bolme in ("train", "val", "test"):
-        gruplar[bolme] = bolme_isle(bolme, etiketler)
+        gruplar[bolme] = bolme_isle(bolme, etiketler[bolme], el_kaydi)
 
     # ---- IP1-4: isaretci bazinda ayriklik dogrulamasi ----
     print("\n--- isaretciden bagimsizlik dogrulamasi ---")
     for a, b in (("train", "val"), ("train", "test"), ("val", "test")):
         ortak = gruplar[a] & gruplar[b]
-        print(f"{a:5s} ∩ {b:5s} = {sorted(ortak) if ortak else '[] (ayrik)'}")
+        print(f"{a:5s} - {b:5s} ortak isaretci: {sorted(ortak) if ortak else 'yok (ayrik)'}")
         assert not ortak, f"SIZINTI: {a} ile {b} ayni isaretciyi paylasiyor: {ortak}"
+
+    # ---- IP1 olcutu: karede en az bir el var mi? ----
+    yol = KOK / "outputs" / "raporlar" / "el_tespit_video.csv"
+    with open(yol, "w", encoding="utf-8-sig", newline="") as f:
+        yazici = csv.writer(f)
+        yazici.writerow(["video", "sinif", "bolme", "el_var_oran"])
+        yazici.writerows(el_kaydi)
+    oran = np.mean([k[3] for k in el_kaydi])
+    print(f"\nEn az bir el (sol VEYA sag, kare kare): %{100*oran:.1f}   (IP1 olcutu: >= %90)")
     print("\nTUM KONTROLLER GECTI -> data/processed/ hazir")
 
 

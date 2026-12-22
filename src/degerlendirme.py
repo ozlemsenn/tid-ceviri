@@ -82,7 +82,7 @@ def main():
     t1, t5 = topk(ol, y, 1), topk(ol, y, 5)
     print(f"\n1. GENEL")
     print(f"   top-1 dogruluk : %{100*t1:.1f}   ({int(t1*len(y))}/{len(y)})")
-    print(f"   top-5 dogruluk : %{100*t5:.1f}   (10 sinifta top-5 kolaydir)")
+    print(f"   top-5 dogruluk : %{100*t5:.1f}   ({len(siniflar)} sinif)")
 
     # ---------- 2. Sinif bazinda ----------
     print(f"\n2. SINIF BAZINDA")
@@ -108,8 +108,11 @@ def main():
     for g, t in zip(y, tahmin):
         M[g, t] += 1
     print(f"\n3. KARISIKLIK MATRISI  (satir = gercek, sutun = tahmin)")
-    print("   " + " " * 12 + "".join(f"{a[:6]:>7}" for a in etiket))
-    for i, ad in enumerate(etiket):
+    if n > 15:
+        print("   ekrana sigmaz -> outputs/raporlar/karisiklik_matrisi.csv")
+    else:
+        print("   " + " " * 12 + "".join(f"{a[:6]:>7}" for a in etiket))
+    for i, ad in enumerate(etiket if n <= 15 else []):
         print(f"   {ad:<12}" + "".join(
             f"{M[i, j]:>7}" if i != j else f"{'['+str(M[i, j])+']':>7}"
             for j in range(n)))
@@ -120,7 +123,7 @@ def main():
                for i in range(n) for j in range(n) if i != j and M[i, j] > 0]
     if hatalar:
         print(f"\n   en cok karisanlar:")
-        for g, t, s in sorted(hatalar, key=lambda h: -h[2])[:5]:
+        for g, t, s in sorted(hatalar, key=lambda h: -h[2])[:15]:
             print(f"     {g} -> {t}  ({s} kez)")
     else:
         print("\n   hic hata yok")

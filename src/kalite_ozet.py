@@ -71,6 +71,27 @@ def kelime_adlarini_ekle(d):
     return d
 
 
+def gercek_orani_kullan(d):
+    """on_isleme.py kare kare 'sol VEYA sag el var mi' olcumunu yazdiysa onu kullanir.
+
+    Kaggle raporundaki en_az_bir_el = max(sol, sag); bu bir ALT SINIRDIR,
+    cunku sol elin gorunup sagin gorunmedigi kareleri saymaz.
+    """
+    yol = os.path.join(RAPOR_KLASORU, "el_tespit_video.csv")
+    if not os.path.exists(yol):
+        print("NOT: el_tespit_video.csv yok; oranlar alt sinirdir. "
+              "Once src/on_isleme.py calistir.")
+        return d
+    e = pd.read_csv(yol)[["video", "el_var_oran"]]
+    d = d.merge(e, on="video", how="left")
+    eksik = int(d["el_var_oran"].isna().sum())
+    if eksik:
+        print(f"UYARI: {eksik} videonun kare kare olcumu yok, src/on_isleme.py'yi tekrar calistir.")
+        raise SystemExit(1)
+    d["en_az_bir_el"] = d["el_var_oran"]
+    return d
+
+
 def parca_ozeti(d):
     """Her parca icin ve toplam icin ozet satirlari uretir."""
     satirlar = []
@@ -165,6 +186,7 @@ def main():
 
     d = kalite_dosyalarini_oku()
     d = kelime_adlarini_ekle(d)
+    d = gercek_orani_kullan(d)
 
     print("\n--- Parca bazinda ozet (oranlar yuzde) ---")
     print(parca_ozeti(d).to_string(index=False))
